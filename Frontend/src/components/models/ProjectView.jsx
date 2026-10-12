@@ -117,11 +117,17 @@ const normalizeProject = (project) => {
   };
 };
 
-const Field = ({ label, name, value, isEditing, onChange, options, type = "text", readOnly = false, placeholder = "" }) => {
+const Field = ({ label, name, value, isEditing, onChange, options, type = "text", readOnly = false, placeholder = "", required = false }) => {
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
       <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
         {label}
+
+        {required && isEditing && (
+          <span className="ml-1 text-xs font-bold text-red-500">
+            *
+          </span>
+        )}
       </p>
 
       {isEditing && !readOnly ? (
@@ -539,6 +545,7 @@ const ProjectView = ({ project, onClose, refreshProjects, startEditing }) => {
                   value={formData.projectName}
                   isEditing={isEditing}
                   onChange={handleChange}
+                  required
                 />
 
                 <Field
@@ -548,6 +555,7 @@ const ProjectView = ({ project, onClose, refreshProjects, startEditing }) => {
                   isEditing={isEditing}
                   onChange={handleChange}
                   readOnly
+                  required
                 />
 
                 <Field
@@ -626,13 +634,14 @@ const ProjectView = ({ project, onClose, refreshProjects, startEditing }) => {
                   <>
                     <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
                       <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                        State
+                        State <span className="ml-1 text-xs font-bold text-red-500">*</span>
                       </p>
 
                       <select
                         value={formData.state || ""}
                         onChange={handleStateChange}
                         className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                        required
                       >
                         <option value="">Select State</option>
 
@@ -646,7 +655,7 @@ const ProjectView = ({ project, onClose, refreshProjects, startEditing }) => {
 
                     <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-3">
                       <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                        City
+                        City <span className="ml-1 text-xs font-bold text-red-500">*</span>
                       </p>
 
                       <select
@@ -659,6 +668,7 @@ const ProjectView = ({ project, onClose, refreshProjects, startEditing }) => {
                         }
                         disabled={!formData.stateCode}
                         className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800 outline-none disabled:bg-slate-100 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                        required
                       >
                         <option value="">Select City</option>
 
@@ -674,8 +684,10 @@ const ProjectView = ({ project, onClose, refreshProjects, startEditing }) => {
                       label="State Code"
                       name="stateCode"
                       value={formData.stateCode}
-                      isEditing={false}
+                      isEditing={isEditing}
                       onChange={handleChange}
+                      readOnly
+                      required
                     />
                   </>
                 ) : (
@@ -692,8 +704,10 @@ const ProjectView = ({ project, onClose, refreshProjects, startEditing }) => {
                       label="State Code"
                       name="stateCode"
                       value={formData.stateCode}
-                      isEditing={false}
+                        isEditing={isEditing}
                       onChange={handleChange}
+                      readOnly
+                      required
                     />
 
                     <Field
