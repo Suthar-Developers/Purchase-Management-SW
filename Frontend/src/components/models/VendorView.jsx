@@ -3,13 +3,18 @@ import Button from "../common/Button"
 import { updateVendor } from "../../api/vendorApi"
 
 /* Reusable Field Component */
-const Field = ({ label, name, value, isEditing, handleChange, options }) => {
+const Field = ({ label, name, value, isEditing, handleChange, options, required = false }) => {
     const boxStyle = "bg-gray-100 p-2 rounded-lg"
     const inputStyle = "w-full border border-gray-300 text-xs rounded-lg px-2 py-1"
 
     return (
         <div className={boxStyle}>
-            <p className="text-gray-500 text-sm">{label}</p>
+            <p className="text-gray-500 text-sm">
+                {label}
+                {required && isEditing && (
+                    <span className="ml-1 text-red-500 font-bold">*</span>
+                )}
+            </p>
 
             {isEditing ? (
                 options ? (
@@ -62,6 +67,17 @@ const VendorView = ({ vendor, onClose, refreshVendors, startEditing }) => {
     }
 
     const handleUpdate = async () => {
+        const missingField = fields.find(
+            (field) =>
+                field.required &&
+                !String(formData[field.name] ?? "").trim()
+        );
+
+        if (missingField) {
+            alert(`Please enter ${missingField.label}.`);
+            return;
+        }
+
         try {
             const res = await updateVendor(formData.vendor_id, formData)
 
@@ -78,8 +94,8 @@ const VendorView = ({ vendor, onClose, refreshVendors, startEditing }) => {
 
     /* Field Configuration */
     const fields = [
-        { label: "Vendor Name", name: "vendorName" },
-        { label: "Vendor Contact Number", name: "vendorContactNumber" },
+        { label: "Vendor Name", name: "vendorName", required: true },
+        { label: "Vendor Contact Number", name: "vendorContactNumber", required: true },
         { label: "Vendor Email", name: "vendorEmail" },
         { label: "Vendor Type", name: "vendorType" },
         { label: "Vendor Tag", name: "vendorTag" },
@@ -111,6 +127,7 @@ const VendorView = ({ vendor, onClose, refreshVendors, startEditing }) => {
                             isEditing={isEditing}
                             handleChange={handleChange}
                             options={field.options}
+                            required={field.required}
                         />
                     ))}
                 </div>
