@@ -307,7 +307,7 @@ const Projects = () => {
                                             key={project.project_id}
                                             className={`grid grid-cols-[36px_36px_minmax(0,1.5fr)_minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,0.95fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.95fr)_minmax(0,0.8fr)_minmax(0,0.85fr)_76px] items-center border-b border-slate-100 px-3 py-4 transition last:border-b-0 ${isSelected
                                                     ? "bg-indigo-50/70"
-                                                    : "bg-white hover:bg-slate-50"
+                                                    : "bg-white hover:bg-gray-200"
                                                 }`}
                                         >
                                             {/* Selection */}

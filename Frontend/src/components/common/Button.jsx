@@ -32,6 +32,7 @@ const Button = ({ lable, title, icon, preIcon, key, type, loadingText, variant, 
         className={`
                 inline-flex
                 items-center
+                justify-center
                 gap-2
                 font-medium
                 transition-all
@@ -69,12 +70,12 @@ const Button = ({ lable, title, icon, preIcon, key, type, loadingText, variant, 
               />
             </svg>
 
-            <span>{loadingText}</span>
+            {loadingText && <span>{loadingText}</span>}
           </>
         ) : (
           <>
             {preIcon}
-            <span>{lable}</span>
+              {lable && <span>{lable}</span>}
             {icon}
           </>
         )}
