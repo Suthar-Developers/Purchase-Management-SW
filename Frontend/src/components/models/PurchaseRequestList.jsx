@@ -11,12 +11,14 @@ const STATUS_STYLES = {
   hold: "bg-amber-50 text-amber-700 ring-amber-100",
   "on hold": "bg-amber-50 text-amber-700 ring-amber-100",
   pending: "bg-sky-50 text-sky-700 ring-sky-100",
+  requested: "bg-sky-50 text-sky-700 ring-sky-100",
+  "partially approved": "bg-amber-50 text-amber-700 ring-amber-100",
   inactive: "bg-slate-100 text-slate-600 ring-slate-200",
 };
 
 const normalize = (value) => String(value ?? "").trim().toLowerCase();
 const displayValue = (value) => String(value ?? "").trim() || "—";
-const requestNumber = (request) => request.request_id == null ? "—" : `PR-${request.request_id}`;
+const requestNumber = (request) => request.pr_number || (request.request_id == null ? "—" : `PR-${request.request_id}`);
 
 const StatusBadge = ({ status }) => {
   const style = STATUS_STYLES[normalize(status)] || "bg-slate-100 text-slate-600 ring-slate-200";
@@ -202,14 +204,14 @@ const PurchaseRequestList = ({ onCreate }) => {
 
         {/* Independent scrolling area with sticky table header */}
         <div className="min-h-0 flex-1 overflow-auto overscroll-contain bg-slate-50/70 px-3 pb-3">
-          <div className="min-w-205 rounded-b-2xl border-x border-b border-slate-200 bg-white shadow-sm">
+          <div className="min-w-225 rounded-b-2xl border-x border-b border-slate-200 bg-white shadow-sm">
             <table className="w-full table-fixed border-separate border-spacing-0 text-xs">
               <colgroup>
-                <col className="w-[17%]" />
                 <col className="w-[25%]" />
-                <col className="w-[19%]" />
-                <col className="w-[19%]" />
-                <col className="w-[12%]" />
+                <col className="w-[23%]" />
+                <col className="w-[16%]" />
+                <col className="w-[17%]" />
+                <col className="w-[11%]" />
                 <col className="w-[8%]" />
               </colgroup>
               <thead className="sticky top-0 z-20 bg-slate-900">
@@ -279,7 +281,7 @@ const PurchaseRequestList = ({ onCreate }) => {
                           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
                             <i className="fa-solid fa-file-lines text-sm" aria-hidden="true" />
                           </div>
-                          <p className="truncate text-xs font-bold text-slate-800" title={requestNumber(req)}>{requestNumber(req)}</p>
+                          <p className="wrap-break-word text-xs font-bold text-slate-800" title={requestNumber(req)}>{requestNumber(req)}</p>
                         </div>
                       </td>
                       <td className={bodyCell}>
