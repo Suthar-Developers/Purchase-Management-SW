@@ -18,6 +18,7 @@ const fetchApprovedPR = async (req, res) => {
             if (!grouped[row.request_id]) {
                 grouped[row.request_id] = {
                     request_id: row.request_id,
+                    pr_number: row.pr_number,
                     projectName: row.projectName,
                     requestStatus: row.requestStatus,
                     contactPerson: row.contactPerson,

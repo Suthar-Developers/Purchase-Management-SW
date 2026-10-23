@@ -61,6 +61,7 @@ const PurchaseRequestView = ({ req, onClose, refreshRequest }) => {
                 <h2 className="text-lg font-bold mb-4 border-b pb-2">Purchase Request Details</h2>
 
                 <div className="grid grid-cols-3 gap-2 pb-2 mb-2 border-b text-xs">
+                    <Field label="PR No" value={req.pr_number} />
                     <Field label="MR No" value={`MR-${req.request_id}`} />
                     <Field label="Project" value={req.projectName} />
                     <Field label="Contact Person" value={req.contactPerson} />

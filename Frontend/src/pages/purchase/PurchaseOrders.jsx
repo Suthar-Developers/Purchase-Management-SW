@@ -54,8 +54,9 @@ const PurchaseOrders = () => {
                                     <th className="p-3 text-center">PR No</th>
                                     <th className="p-3 text-center">PR Date</th>
                                     <th className="p-3 text-center">Project</th>
+                                    <th className="p-3 text-center">Contact Person</th>
+                                    <th className="p-3 text-center">Contact Info</th>
                                     <th className="p-3 text-center">PR Status</th>
-                                    <th className="p-3 text-center">Deliver Before</th>
                                     <th className="p-3 text-center">Action</th>
                                 </tr>
                             </thead>
@@ -68,11 +69,12 @@ const PurchaseOrders = () => {
                                 ) : (
                                     approvedPRs.map((pr) => (
                                         <tr className="border border-b-gray-300 border-x-gray-100 text-xs" key={pr.request_id}>
-                                            <td className="py-3 text-center">PR-{pr.request_id}</td>
+                                            <td className="py-3 text-center">{pr.pr_number}</td>
                                             <td className="py-3 text-center">{pr.created_pr_at ? dayjs(pr.created_pr_at).format('DD MMM YYYY, hh:mm A') : '-'}</td>
                                             <td className="py-3 text-center">{pr.projectName}</td>
+                                            <td className="py-3 text-center">{pr.contactPerson}</td>
+                                            <td className="py-3 text-center">{pr.contactInfo}</td>
                                             <td className="py-3 text-center">{pr.requestStatus}</td>
-                                            <td className="py-3 text-center">{pr.deliverBefore ? dayjs(pr.deliverBefore).format('DD MMM YYYY') : '-'}</td>
                                             <td className="py-3 text-center">
                                                 <div className="flex justify-center">
                                                     <Button lable="Create PO" onClick={() => { setSelectedPR(pr); setIsOpenManualPOForm(true); }} className="pr-2 font-semibold text-xs border-r hover:cursor-pointer hover:text-blue-500 hover:scale-103" />
