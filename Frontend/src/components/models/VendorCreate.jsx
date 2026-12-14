@@ -81,15 +81,21 @@ const VendorCreate = ({ isOpen, onClose, refreshVendors }) => {
 
                         {/* Grid Inputs */}
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                            <input
-                                type="text"
-                                name="vendorName"
-                                placeholder="Vendor Name"
-                                value={formData.vendorName}
-                                onChange={handleChange}
-                                className={inputStyle}
-                                required
-                            />
+                            <div className="relative">
+                                <input
+                                    type="text"
+                                    name="vendorName"
+                                    placeholder="Vendor Name"
+                                    value={formData.vendorName}
+                                    onChange={handleChange}
+                                    className={inputStyle}
+                                    required
+                                />
+
+                                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm font-bold text-red-500">
+                                    *
+                                </span>
+                            </div>
 
                             <input
                                 type="email"
@@ -100,14 +106,20 @@ const VendorCreate = ({ isOpen, onClose, refreshVendors }) => {
                                 className={inputStyle}
                             />
 
-                            <input
-                                type="tel"
-                                name="vendorContactNumber"
-                                placeholder="Vendor Contact Number"
-                                value={formData.vendorContactNumber}
-                                onChange={handleChange}
-                                className={inputStyle}
-                            />
+                            <div className='relative'>
+                                <input
+                                    type="tel"
+                                    name="vendorContactNumber"
+                                    placeholder="Vendor Contact Number"
+                                    value={formData.vendorContactNumber}
+                                    onChange={handleChange}
+                                    className={inputStyle}
+                                />
+
+                                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm font-bold text-red-500">
+                                    *
+                                </span>
+                            </div>
 
                             <input
                                 type="text"
