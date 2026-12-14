@@ -15,7 +15,7 @@ CREATE TABLE projects (
     state VARCHAR(100),
     stateCode VARCHAR(20) NULL,
     city VARCHAR(100),
-    address VARCHAR(200),
+    address VARCHAR(1000),
     description VARCHAR(500) NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
@@ -68,7 +68,7 @@ CREATE TABLE vendors (
     accountNumber VARCHAR(50),
     ifsc VARCHAR(11),
     bankName VARCHAR(100),
-    location VARCHAR(200),
+    location VARCHAR(1000),
     panCardPhoto VARCHAR(200),
     gstCertificatePhoto VARCHAR(200),
     msmePhoto VARCHAR(200),
