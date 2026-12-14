@@ -222,7 +222,18 @@ const ProjectCreate = ({ isOpen, onClose, refreshProjects }) => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log("Project Data:", formData);
+
+        if (!formData.projectName.trim()) {
+            return alert("Please enter Project Name.");
+        }
+
+        if (!formData.stateCode) {
+            return alert("Please select State.");
+        }
+
+        if (!formData.projectCode.trim()) {
+            return alert("Project Code is required.");
+        }
 
         try {
             const res = await createProject(formData)
@@ -293,26 +304,38 @@ const ProjectCreate = ({ isOpen, onClose, refreshProjects }) => {
 
                         {/* Grid Inputs */}
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                            <input
-                                type="text"
-                                name="projectName"
-                                placeholder="Project Name"
-                                value={formData.projectName}
-                                onChange={handleChange}
-                                className={inputStyle}
-                                required
-                            />
+                            <div className="relative">
+                                <input
+                                    type="text"
+                                    name="projectName"
+                                    placeholder="Project Name"
+                                    value={formData.projectName}
+                                    onChange={handleChange}
+                                    className={`${inputStyle} pr-8`}
+                                    required
+                                />
 
-                            <input
-                                type="text"
-                                name="projectCode"
-                                placeholder="Project Code"
-                                value={formData.projectCode || ""}
-                                onChange={handleChange}
-                                className={inputStyle}
-                                readOnly
-                                required
-                            />
+                                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm font-bold text-red-500">
+                                    *
+                                </span>
+                            </div>
+
+                            <div className="relative">
+                                <input
+                                    type="text"
+                                    name="projectCode"
+                                    placeholder="Project Code"
+                                    value={formData.projectCode || ""}
+                                    onChange={handleChange}
+                                    className={`${inputStyle} pr-8`}
+                                    readOnly
+                                    required
+                                />
+
+                                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm font-bold text-red-500">
+                                    *
+                                </span>
+                            </div>
 
                             <input
                                 type="text"
@@ -507,48 +530,62 @@ const ProjectCreate = ({ isOpen, onClose, refreshProjects }) => {
                                 </div>
                             </div>
 
-                            <select
-                                value={formData.state}
-                                onChange={(e) => {
-                                    const selectedState = State.getStatesOfCountry("IN").find(
-                                        (s) => s.name === e.target.value
-                                    )
+                            <div className="relative">
+                                <select
+                                    value={formData.state}
+                                    onChange={(e) => {
+                                        const selectedState = State.getStatesOfCountry("IN").find(
+                                            (s) => s.name === e.target.value
+                                        );
 
-                                    setFormData({
-                                        ...formData,
-                                        state: selectedState.name,
-                                        stateCode: selectedState.isoCode, // 🔥 store this
-                                        city: "" // reset city
-                                    })
-                                }}
-                                className={inputStyle}
-                            >
-                                <option value="">Select State</option>
+                                        setFormData((prev) => ({
+                                            ...prev,
+                                            state: selectedState?.name || "",
+                                            stateCode: selectedState?.isoCode || "",
+                                            city: ""
+                                        }));
+                                    }}
+                                    className={`${inputStyle} pr-10`}
+                                    required
+                                >
+                                    <option value="">Select State</option>
 
-                                {State.getStatesOfCountry("IN").map((state) => (
-                                    <option key={state.isoCode} value={state.name}>
-                                        {state.name}
-                                    </option>
-                                ))}
-                            </select>
-
-                            <select
-                                value={formData.city}
-                                onChange={(e) =>
-                                    setFormData({ ...formData, city: e.target.value })
-                                }
-                                disabled={!formData.stateCode}
-                                className={inputStyle}
-                            >
-                                <option value="">Select City</option>
-
-                                {formData.stateCode &&
-                                    City.getCitiesOfState("IN", formData.stateCode).map((city) => (
-                                        <option key={city.name} value={city.name}>
-                                            {city.name}
+                                    {State.getStatesOfCountry("IN").map((state) => (
+                                        <option key={state.isoCode} value={state.name}>
+                                            {state.name}
                                         </option>
                                     ))}
-                            </select>
+                                </select>
+
+                                <span className="pointer-events-none absolute right-7 top-1/2 -translate-y-1/2 text-sm font-bold text-red-500">
+                                    *
+                                </span>
+                            </div>
+
+                            <div className="relative">
+                                <select
+                                    value={formData.city}
+                                    onChange={(e) =>
+                                        setFormData({ ...formData, city: e.target.value })
+                                    }
+                                    disabled={!formData.stateCode}
+                                    className={inputStyle}
+                                    required
+                                >
+                                    <option value="">Select City</option>
+
+                                    {formData.stateCode &&
+                                        City.getCitiesOfState("IN", formData.stateCode).map((city) => (
+                                            <option key={city.name} value={city.name}>
+                                                {city.name}
+                                            </option>
+                                        ))}
+                                </select>
+
+                                <span className="pointer-events-none absolute right-7 top-1/2 -translate-y-1/2 text-sm font-bold text-red-500">
+                                    *
+                                </span>
+                            </div>
                         </div>
 
                         {/* Address */}
