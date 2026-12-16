@@ -69,8 +69,6 @@ const PurchaseOrderForm = ({ mode = "create", selectedRequest, poData, onClose, 
         }, 50);
     };
 
-    const [orderPlacedById, setOrderPlacedById] = useState("");
-
     const [extraChargeList, setExtraChargeList] = useState([]);
     const [openExtraChargeModel, setOpenExtraChargeModel] = useState(false);
     const [extraCharges, setExtraCharges] = useState({
@@ -225,14 +223,12 @@ const PurchaseOrderForm = ({ mode = "create", selectedRequest, poData, onClose, 
     const handleProjectSelect = (project) => {
         setForm(prev => ({
             ...prev,
-            project_id: project.project_id
+            project_id: project.project_id,
+            order_placed_by: Number(prev.project_id) === Number(project.project_id) ? prev.order_placed_by : ""
         }));
 
         setProjectSearch("");
         setIsProjectDropdownOpen(false);
-
-        // Reset order placed by when project changes
-        setOrderPlacedById("");
     };
 
     // Search materials from material list 
@@ -883,6 +879,8 @@ const PurchaseOrderForm = ({ mode = "create", selectedRequest, poData, onClose, 
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        console.log(form.po_number, form.order_date, form.order_placed_by)
         if (mode !== "create" && !isEditing) return;
 
         if (!form.project_id) return alert("Please select a project");
@@ -893,7 +891,7 @@ const PurchaseOrderForm = ({ mode = "create", selectedRequest, poData, onClose, 
             return;
         }
 
-        if (!form.po_number || !form.order_date || !form.order_placed_by)
+        if (!form.po_number || !form.order_date || !form.order_placed_by?.trim())
             return alert("Please fill all required PO details");
 
         if (materials.length === 0) {
@@ -910,7 +908,7 @@ const PurchaseOrderForm = ({ mode = "create", selectedRequest, poData, onClose, 
         const payload = {
             ...form,
             delivery_address: selectedProject?.address || "",
-            order_placed_by: orderPlacedById,
+            order_placed_by: form.order_placed_by.trim(),
             initiator: selectedProject?.contactPersonName || "",
             initiator_number: selectedProject?.contactPersonNumber || "",
             materials,
@@ -1071,10 +1069,6 @@ const PurchaseOrderForm = ({ mode = "create", selectedRequest, poData, onClose, 
                         p.name.toLowerCase() === person.name.toLowerCase()
                 ) === index
         );
-
-    useEffect(() => {
-        setOrderPlacedById("");
-    }, [form.project_id]);
 
     // ✅ EXTRA CHARGE (MODAL CALCULATION)
     const modalBase = Number(extraCharges.extraChargeAmount || 0)
@@ -1417,9 +1411,15 @@ const PurchaseOrderForm = ({ mode = "create", selectedRequest, poData, onClose, 
                                             <p className="pl-1 border-b border-b-gray-400">{new Date().toLocaleDateString()}</p>
                                             {editable && !isPdfRendering ? (
                                                 <select
-                                                    value={orderPlacedById}
+                                                    name="order_placed_by"
+                                                    value={form.order_placed_by || ""}
                                                     className="outline-none text-red-500 font-medium"
-                                                    onChange={(e) => setOrderPlacedById(e.target.value)}
+                                                    onChange={(e) =>
+                                                        setForm(prev => ({
+                                                            ...prev,
+                                                            order_placed_by: e.target.value
+                                                        }))
+                                                    }
                                                 >
                                                     <option value="">Select Person</option>
 
@@ -1434,7 +1434,7 @@ const PurchaseOrderForm = ({ mode = "create", selectedRequest, poData, onClose, 
                                                 </select>
                                             ) : (
                                                 <p className="pl-1">
-                                                    {form.order_placed_by || orderPlacedById || "N/A"}
+                                                    {form.order_placed_by || "N/A"}
                                                 </p>
                                             )}
                                         </div>
