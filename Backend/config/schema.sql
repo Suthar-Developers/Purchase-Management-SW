@@ -79,11 +79,13 @@ CREATE TABLE vendors (
 
 CREATE TABLE purchase_request (
     request_id INT PRIMARY KEY NOT NULL UNIQUE KEY AUTO_INCREMENT,
+    pr_number VARCHAR(32) NULL,
     project_id INT,
     contactPerson VARCHAR(100),
     contactInfo VARCHAR(100),
     requestStatus ENUM("Approved", "Pending", "Partially Approved", "PO Drafted", "Rejected", "Requested") DEFAULT 'Requested',
-    created_pr_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    created_pr_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_purchase_request_pr_number (pr_number)
 );
 
 CREATE TABLE materials (
@@ -180,6 +182,8 @@ CREATE TABLE purchase_order_extra_charges (
 );
 
 ALTER TABLE purchase_request ADD CONSTRAINT fk_project FOREIGN KEY (project_id) REFERENCES projects(project_id);
+
+ALTER TABLE purchase_request ADD UNIQUE KEY uq_purchase_request_pr_number (pr_number);
 
 ALTER TABLE purchase_orders ADD CONSTRAINT FOREIGN KEY (project_id) REFERENCES projects(project_id);
  

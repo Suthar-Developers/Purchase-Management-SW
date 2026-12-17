@@ -1,5 +1,11 @@
 import api, { unwrap } from './http'
 
+export const fetchNextPRNumber = async () => {
+    const res = await api.get("/purchase-requests/next-number");
+
+    return unwrap(res);
+};
+
 export const createPurchaseRequest = async (data) => {
     try {
         const res = await api.post("/createPurchaseRequest", data)
